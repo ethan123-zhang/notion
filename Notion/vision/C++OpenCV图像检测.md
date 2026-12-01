@@ -24,9 +24,9 @@ tags:
 
 # C++ OpenCV 图像检测
 
-## 1. 霍夫变换
+## 霍夫变换
 
-### 1.1 霍夫直线检测
+### 霍夫直线检测
 
 ```cpp
 HoughLines(binaryImg, lines, rho, theta, threshold)
@@ -45,7 +45,7 @@ HoughLinesP(BinaryImg, lines, rho, theta, threshold, minLineLength, maxLineGap)
 - `minLineLength`：最小线段长度
 - `maxLineGap`：最大线段间隔，小于该间隔的线段均会被连接
 
-### 1.2 霍夫圆检测
+### 霍夫圆检测
 
 ```cpp
 HoughCircles(binaryImage, circles, method, dp, minDist, param1 = 100, param2 = 100, minRadius = 0, maxRadius = 0)
@@ -58,11 +58,11 @@ HoughCircles(binaryImage, circles, method, dp, minDist, param1 = 100, param2 = 1
 - `param2`：累加器阈值
 - `minRadius` / `maxRadius`：圆的最小/最大半径
 
-## 2. 图像分割
+## 图像分割
 
 图像分割：将图像切分为不同区域，目的是将感兴趣的部分进行提取。
 
-### 2.1 K-Means 方法
+### K-Means 方法
 
 K-Means 将颜色相似的像素归为同一区域。
 
@@ -80,7 +80,7 @@ kmeans(data, K, bestLabels, criteria, attempts, flags, centers = noArray())
   - `KMEANS_RANDOM_CENTERS`：随机初始化 -> 最常用
   - `KMEANS_PP_CENTERS`：KMeans++ 初始化（更优但稍慢）
 
-### 2.2 GMM（高斯混合模型）方法
+### GMM（高斯混合模型）方法
 
 GMM 也是根据颜色进行划分，与 K-Means 有所不同。GMM 模型就是根据 EM 类中的算法反复磨练得出不同的聚类（和神经网络不是一回事）。EM 是 ml 模块中封装了 EM 算法的工具类，GMM 模型是要训练的目标（空模型），通过 EM 类来创建。
 
@@ -111,7 +111,7 @@ predict2(sample, probs) // 给定一个新像素，判断靠近哪个聚类
 - `trainEM`：`sample` 为像素数据，数据类型 `CV_32F`，每一行样本有 BGR 三列；`labels` 为每个样本聚类标签，类型 int；`probs` 为每个样本属于各聚类的概率，类型 float
 - `predict2`：`sample` 为单个像素，`probs` 为属于各聚类的概率
 
-### 2.3 分水岭分割方法
+### 分水岭分割方法
 
 - **优势**：能够精准分割"颜色相似、空间上粘连/重叠"的物体
 - **局限性**：只能分割同质（硬币等）、粘连、规则形状、背景简单的物体
@@ -132,7 +132,7 @@ watershed(inputImg, markers)
   - 输入时：`0` 背景；`1,2,3...` 确定前景（每个物体一个唯一正整数）；`-1` 未知区域（需要算法分割的边界）
   - 输出时：将边界标记为 -1，其他区域保持原来的标记
 
-### 2.4 GrabCut 方法
+### GrabCut 方法
 
 计算量大，建议将图像进行缩小化。
 
@@ -158,7 +158,7 @@ grabCut(inputImg, mask, rect, bgdModel, fgdModel, iterCount, mode = cv::GC_EVAL)
   - `cv::GC_EVAL(2)`：仅迭代优化（已经初始化，想再跑几次让结果更准）。不再重新初始化，直接用当前 mask、bgdModel、fgdModel 继续迭代优化
   - 技巧：如果 mode=1 跑了 5 次觉得效果不错，想要更加精细就适合 mode=2
 
-### 2.5 K-Means 与 GMM 的区别与相似
+### K-Means 与 GMM 的区别与相似
 
 | 对比项 | K-Means | GMM |
 | --- | --- | --- |
@@ -168,11 +168,11 @@ grabCut(inputImg, mask, rect, bgdModel, fgdModel, iterCount, mode = cv::GC_EVAL)
 
 相似处：都只看颜色是否相似而忽视距离；均为无监督学习。
 
-### 2.6 分水岭与轮廓分析的对比
+### 分水岭与轮廓分析的对比
 
 轮廓分析只能分"不粘连的连通区域"，分水岭能分"粘连在一起、但有梯度边界的相似物体"。
 
-## 3. 距离变换
+## 距离变换
 
 ```cpp
 distanceTransform(inputImg, outputImg, distanceType, maskSize)
@@ -187,7 +187,7 @@ distanceTransform(inputImg, outputImg, distanceType, maskSize)
   - `DIST_L1`：曼哈顿距离（快，但精度低）
 - `maskSize`：3（快，但精度低）；5（精度高、速度还行，工程首选）
 
-## 4. 特征点提取
+## 特征点提取
 
 特征点是经过算法分析出来的、含有丰富局部信息的点，经常出现在图像中拐角、纹理剧烈变化等地方。特征点不仅是一个点，还可能包含一系列局部信息，甚至很多情况下是具有面积的一小块区域。
 
@@ -228,7 +228,7 @@ drawKeyPoint(inputImg, KeyPoint, outputImg, color = Scalar::all(-1), flags = Dra
   - `DrawMatchesFlags::DEFAULT`：只画一个简单的小圆圈
   - `DrawMatchesFlags::DRAW_RICH_KEYPOINTS`：画一个带大小的圆，并画一条线表示方向
 
-### 4.1 角点检测
+### 角点检测
 
 在连续的图像移动或图像拼接中，都要求检测角点作为特征点。
 
@@ -300,7 +300,7 @@ cv::Ptr<cv::FastFeatureDetector> fast = cv::FastFeatureDetector::create(threshol
 fast->detect(img, keypoints); // 检测角点，用 KeyPoint 装角点
 ```
 
-### 4.2 ORB 算法
+### ORB 算法
 
 ORB 是 FAST 和 BRIEF 的结合升级版（具有尺度不变性和旋转不变性）。
 
@@ -319,7 +319,7 @@ cv::Ptr<cv::ORB> orb = cv::ORB::create(nfeatures = 500, scaleFactor = 1.2f, nlev
 
 在进行距离匹配时，通过 `NORM_HAMMING` 检测进行像素点匹配并计算距离。
 
-### 4.3 SIFT 算法（尺度不变特征变换）
+### SIFT 算法（尺度不变特征变换）
 
 - **核心本质**：从图像中提取出不受尺度缩放、旋转、光照变换、视角变换、局部遮挡、噪声干扰的稳定关键点
 - **目的**：让计算机在两张有变化的图里能够精准找到同一物理点
@@ -338,7 +338,7 @@ Ptr<SIFT> sift = SIFT::create(nfeatures = 0, nOctaveLayers = 3, contrastThreshol
 - `edgeThreshold`：过滤图像边缘上的"不稳定特征点"，默认 10。设得越大（20）边缘上的特征点越多，越小（5）越少
 - `sigma`：初始高斯模糊 sigma 值，默认 1.6。设得越大（2.0）原图模糊得狠、细节保留少；越小（1.0）原图模糊得轻、细节保留多
 
-### 4.4 SURF 算法
+### SURF 算法
 
 一种快速的图像特征点检测与描绘算法（需要装 OpenCV_contrib 才能实现）。
 
@@ -352,7 +352,7 @@ cv::Ptr<cv::SURF> surf = cv::SURF::create(HessianThreshold, nOctaves, nOctaveLay
 - `extended`：扩展描述符。false 时特征描述符 64 维，true 时 128 维
 - `upright`：是否为直立模式。true 时不具备旋转不变性，false 时具备
 
-### 4.5 BRIEF / BRISK / FREAK
+### BRIEF / BRISK / FREAK
 
 - **BRIEF**：一种二进制特征描述子（用 0 和 1 组成的二进制码描述图像中某个关键点周围的局部特征）
   - 优点：速度快、内存小
@@ -360,21 +360,21 @@ cv::Ptr<cv::SURF> surf = cv::SURF::create(HessianThreshold, nOctaves, nOctaveLay
 - **BRISK**：同时具备尺度不变性和旋转不变性的二进制特征描述子（BRIEF 的加强版）
 - **FREAK**：快速进行特征提取并转换成二进制特征描述子（计算速度快），需要 OpenCV_contrib
 
-### 4.6 SURF 与 SIFT 对比
+### SURF 与 SIFT 对比
 
 - SURF 的速度是 SIFT 的 3~10 倍
 - SIFT 的精度略高于 SURF
 - SIFT 更倾向于找角点、边缘交叉处；SURF 更倾向于找斑点
 - 两者在特征匹配的代码一样
 
-### 4.7 SIFT 与 ORB 的优缺点
+### SIFT 与 ORB 的优缺点
 
 - ORB：速度更快，占用资源少
 - SIFT：精度高，尺度/旋转不变性强，对视角/光照变化大的适配性强一些
 
-## 5. 特征匹配
+## 特征匹配
 
-### 5.1 暴力匹配（BFMatcher）
+### 暴力匹配（BFMatcher）
 
 原理：将描述子进行挨个匹配。
 
@@ -399,7 +399,7 @@ matcher->knnMatch(descriptors1, descriptors2, knn_matches, k);
 1. 如果描述子为二进制，就使用 `NORM_HAMMING`（汉明检测）
 2. 如果描述子为非二进制，就使用 `NORM_L2`（欧式距离）
 
-### 5.2 FLANN
+### FLANN
 
 FLANN：快速找两个描述子集合之间最相似的匹配对。
 
@@ -431,7 +431,7 @@ cv::FlannBasedMatcher matcher(indexParams, searchParams);
 
 注意：使用 knnMatch 匹配相同点时，每个点对应的匹配点数量可能达不到预期，以至于越过边界导致报错。
 
-### 5.3 基于特征值检测定位物体
+### 基于特征值检测定位物体
 
 将小图中的物体定位到大图。
 
@@ -444,7 +444,7 @@ cv::PerspectiveTransform(resPoints1, resPoints2, H/HInv);
 - 获取小图中想要定位到大图的点组成的容器 `resPoints1`
 - 注意：传入的参数的数据类型必须是 `Point2f`
 
-### 5.4 绘制匹配点
+### 绘制匹配点
 
 ```cpp
 drawMatches(inputImg1, KeyPoints1, inputImg2, KeyPoints2, matches1to2, outputImg, matchColor = cv::Scalar::all(-1), singlePointColor = Scalar::all(-1), matchesMask = vector<char>(), flags = DrawMatchesFlags::DEFAULT)
@@ -456,16 +456,16 @@ drawMatches(inputImg1, KeyPoints1, inputImg2, KeyPoints2, matches1to2, outputImg
 - `matchesMask`：指定画哪些匹配，和 good_matches 一样长的 char 数组，1 表示画这对匹配，0 表示不画
 - 注意：函数本身不会对 `matches1to2` 中的匹配点进行决策，需要我们处理好（一维容器中最好只有一组匹配点）
 
-## 6. 目标跟踪
+## 目标跟踪
 
-### 6.1 三帧差法
+### 三帧差法
 
 原理：检测视频序列中哪些像素发生了变化，变化的地方就是"运动的物体"。主要使用 `absdiff(grayImg1, grayImg2, resImg)` 找变化的像素。
 
 - 优点：速度快，对光照不敏感
 - 缺陷：容易产生孔洞；对物体的运动速度敏感（动得太快会检测出两个物体，动得太慢会检测不出物体）
 
-### 6.2 背景减除法
+### 背景减除法
 
 在固定摄像头场景下做运动目标检测 & 跟踪（最经典、最实用的算法）。同样适用于背景分析：在图像处理/视频分析中，把场景里的"固定不变的部分（背景）"和"变化/感兴趣部分（前景）"分开的技术。
 
@@ -501,7 +501,7 @@ bgSubtractor->getBackgroundImage(image);    // 获取当前背景模型图像
 
 如果出现画面不稳定的情况，可以让前 n 帧只进行学习、不进行展示。
 
-### 6.3 光流分析
+### 光流分析
 
 可以检测背景和前景，但核心是计算像素运动（运动目标跟踪、动作视频、视频稳定）。
 
@@ -555,7 +555,7 @@ calcOpticalFlowFarneback(prevGrayImg, nextGrayImg, flow, pyr_scale, levels, wins
 - `poly_sigma`：高斯平滑标准差，通常为 1.1
 - `flags`：操作标志，通常为 0
 
-### 6.4 均值迁移（MeanShift）
+### 均值迁移（MeanShift）
 
 基于密度梯度的非参数迭代算法，目标是找到数据分布中密度最大的区域（局部峰值）。
 
@@ -573,7 +573,7 @@ MeanShift(probImage, window, cv::TermCriteria(cv::TermCriteria::EPS | cv::TermCr
 - `probImage`：反向投影图
 - `window`：搜索窗口，函数运行完会自动修改窗口的属性
 
-### 6.5 自适应迁移（CamShift）
+### 自适应迁移（CamShift）
 
 适用于目标跟踪。
 
@@ -588,7 +588,7 @@ CamShift(probImage, window, cv::TermCriteria(cv::TermCriteria::EPS | cv::TermCri
   2. 目标被完全遮挡，CamShift 会失效
   3. 光照变化特别剧烈
 
-### 6.6 跟踪器
+### 跟踪器
 
 使用前需导入头文件 `#include <opencv2/tracking.hpp>`。
 

@@ -17,12 +17,12 @@ tags:
 > 相关笔记：[[工具链与杂项]]
 
 > **📑 本文件跳转目录**
-> - **Claude Code**：[[AI工具#1. Claude Code|Claude Code]]
-> - **Skill**：[[AI工具#2. Skill|Skill]]
-> - **下载的好用 Skill**：[[AI工具#2. Skill#Superpowers|Superpowers]]
-> - **小技巧**：[[AI工具#3. 使用小技巧|使用小技巧]]
+> - **Claude Code**：[[AI工具#Claude Code|Claude Code]]
+> - **Skill**：[[AI工具#Skill|Skill]]
+> - **下载的好用 Skill**：[[AI工具#Skill#Superpowers|Superpowers]]
+> - **小技巧**：[[AI工具#使用小技巧|使用小技巧]]
 
-## 1. Claude Code
+## Claude Code
 
 ### 工作模式
 1. **默认模式（Manual Mode）**：修改文件前一定询问用户。
@@ -43,7 +43,7 @@ tags:
 - **MCP**：给 AI 插件化地装上双手和眼睛，让 AI 能安全、标准化地连接各种外部数据源和工具。
 - **subagent**：独立的 agent，具有独立的上下文和 skill，独立完成某一件事。启动时会开辟全新的对话窗口，所有对话和分析过程都不会回传到主对话页面。
 
-## 2. Skill
+## Skill
 
 ### Skill 是什么
 - **Skill**：相当于 Claude Code 的"技能包"，本质上是一个 markdown 文件，里面写了一套针对特定任务的提示词和工作流程。
@@ -59,7 +59,7 @@ tags:
 3. **驱动编码**：逐个任务卡片写测试、写实现、重构（没看到测试 FAIL，绝不写功能代码，强制执行红绿重构流程，即 TDD 原则）。
 4. **排错与交付**：定位根因、修复 Bug、响应 Code Review、提 PR。
 
-## 3. 使用小技巧
+## 使用小技巧
 
 - 上下文转接：
     - compact:压缩大量当前对话 -> 把大量原始对话和过程记录替换成一份更短的摘要

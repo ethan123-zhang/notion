@@ -24,7 +24,7 @@ tags:
 >
 > 滤波的核心目标 **不等于** 模糊一切。滤波的真正目的是去除"无意义的噪声"、保留"有意义的结构"，而边缘恰恰是图像中最有价值的结构信息之一。
 
-## 1. 图像卷积
+## 图像卷积
 
 作用：对图像进行平滑处理（模糊处理），即抹平细节、降低噪声。
 
@@ -36,7 +36,7 @@ cv::blur(inputImg, OutputImg, ksize, anchor, borderType = cv::BORDER_DEFAULT)
 - `anchor`：锚点 -> 窗口中心（`Point(-1,-1)` 默认是中心位置）
 - 注意：卷积核越大，图像越模糊
 
-## 2. 处理边缘像素
+## 处理边缘像素
 
 由于卷积核无法完整覆盖图像的边缘/角落像素，导致输出图像尺寸比输入小，所以可在平滑处理（图像卷积）前对边缘像素进行填充。
 
@@ -47,12 +47,12 @@ copyMakeBorder(inputImg, imgOutput, 填充层数, 填充层数, 填充层数, �
 - `borderType` 一般为 `BORDER_DEFAULT`
 - 只有 `borderType` 等于 `cv::BORDER_CONSTANT` 时，才能显示指定的 `cv::Scalar` 值填充边界
 
-## 3. 锐化与模糊
+## 锐化与模糊
 
 - **模糊**：降低局部对比度，使得边缘平滑、细节减弱、图像柔和
 - **锐化**：增强局部对比度，突出轮廓、增强细节、提高清晰度（无法恢复已经模糊掉的细节）
 
-### 3.1 高斯模糊
+### 高斯模糊
 
 - 用途：模糊效果自然、过度平滑
 - 原理：对其中每个像素按照"中间重、周围轻"的规矩平均分。σ 越大，找的周围的像素就越多，距离远的像素占比就重，最终变得更加模糊
@@ -68,7 +68,7 @@ gaussianBlur(inputImg, OutputImg, ksize, sigmaX, sigmaY(默认等于sigmaX), bor
 - 注意：如果使用 `sigmaX`，`ksize` 就要设成 `Size(0,0)`
 - 高斯模糊没有锚定位置，默认为中心点
 
-### 3.2 盒子模糊（均值模糊）
+### 盒子模糊（均值模糊）
 
 - 用途：快速进行模糊处理
 
@@ -79,13 +79,13 @@ boxFliter(inputImg, outputImg, ddepth, ksize, anchor, normalize = true, borderTy
 - `ddepth` 为输出图像的数据类型，该值为 -1 时默认和输入图像的数据类型相同
 - `normalize` 是否归一化，一般为 `true`
 
-## 4. 自定义滤波
+## 自定义滤波
 
 ```cpp
 filter2D(inputImg, OutputImg, ddepth, 自定义的卷积核, anchor, delta(用于调整图像亮度), borderType)
 ```
 
-## 5. 图像数据类型（ddepth）的转换
+## 图像数据类型（ddepth）的转换
 
 ```cpp
 convertScaleAbs(inputImg, OutputImg, alpha, belta) // 对图片做缩放、取绝对值，并转换为8位无符号整数
@@ -94,7 +94,7 @@ convertScaleAbs(inputImg, OutputImg, alpha, belta) // 对图片做缩放、取�
 
 - 并不会改变图片原有的通道数
 
-## 6. 图像梯度
+## 图像梯度
 
 作用：专门量化像素灰度变化的剧烈程度 + 变化方向。
 
@@ -113,9 +113,9 @@ Scharr(inputImg, outputImg, ddepth, dx, dy, scale = 1, delta = 0, borderType = c
 
 注意：robot、Sobel、Scharr 是计算 Gx/Gy，最后求出图像梯度 `G = |Gx| + |Gy|`
 
-## 7. 图像边缘发现
+## 图像边缘发现
 
-### 7.1 拉普拉斯算子
+### 拉普拉斯算子
 
 相当于对图像进行二次微分，突出细节（容易受噪点干扰）。
 
@@ -127,15 +127,15 @@ laplacian(inputImg, outputImg, ddepth, ksize = 1, scale = 1, delta = 0, borderTy
 - 锐化图 = 原图 - k × 拉普拉斯结果（使用 `addWeighted()`，原图像权重为 1，拉普拉斯结果权重为 -2 ~ -0.2）
 - 如果不想受噪点影响，可以将原图进行高斯模糊，显著降低噪点带来的影响
 
-### 7.2 直接锐化（轻度锐化）
+### 直接锐化（轻度锐化）
 
 使用矩阵 `[0,-1,0;-1,5,-1;0,-1,0]` 配合 `filter2D()` 进行图像锐化。
 
-### 7.3 USM 锐化（不容易受噪点影响）
+### USM 锐化（不容易受噪点影响）
 
 锐化图 = 原图 + amount × (原图 - 高斯模糊图)。amount 受不同条件影响，一般取 0.85。
 
-## 8. 图像噪声
+## 图像噪声
 
 噪声分类：
 
@@ -144,9 +144,9 @@ laplacian(inputImg, outputImg, ddepth, ksize = 1, scale = 1, delta = 0, borderTy
    - `randn()` 获取正态分布的随机数
 3. **其他噪声**
 
-## 9. 图像去噪
+## 图像去噪
 
-### 9.1 中值滤波
+### 中值滤波
 
 利用滑动窗口，将里面的数从小到大排序，取中值并替换掉最大值和最小值。
 
@@ -159,13 +159,13 @@ laplacian(inputImg, outputImg, ddepth, ksize = 1, scale = 1, delta = 0, borderTy
 medianBlur(inputImg, outputImg, ksize = (3/5))
 ```
 
-### 9.2 均值滤波
+### 均值滤波
 
 与中值滤波相似，但均值滤波是取窗口内的平均值，再将极值替换掉。
 
-## 10. 边缘保留滤波
+## 边缘保留滤波
 
-### 10.1 高斯双边滤波（保留边缘）
+### 高斯双边滤波（保留边缘）
 
 包含两个权重：
 
@@ -181,11 +181,11 @@ bilateralFilter(inputImg, outputImg, d(邻域直径), σColor(控制颜色值相
   - 75 ~ 100  常规
   - \>150 强制平滑 -> 卡通效果
 
-### 10.2 均值迁移
+### 均值迁移
 
 （见图像检测笔记的目标跟踪部分）
 
-### 10.3 非局部均值滤波（边缘保护更好）
+### 非局部均值滤波（边缘保护更好）
 
 利用整个图像中所有相似块进行加权平均 -> 计算量大，但保留细节能力强。
 
@@ -199,9 +199,9 @@ fastNlMeansDenoisingColored() // 处理彩色图
 - `templateWindowSize` 块越大越能捕捉结构
 - `searchWindowSize` 窗口越大找到的相似块越多
 
-### 10.4 局部均方差
+### 局部均方差
 
-## 11. 边缘提取
+## 边缘提取
 
 图像的边缘：单位向量在该方向上图像像素强度变化最大。边缘强度跟沿法线方向的图像局部对比关系相关，对比越大越是边缘。
 
@@ -213,7 +213,7 @@ Canny(inputGrayImg, outputGrayImg, lowThreshold, highThreshold, ksize = 3, G = f
 - 如果要显示更多细节，可以将两个阈值都调小，例如 20~60；对于人脸，阈值 30~90
 - 注意：边缘部分为纯白，非边缘部分为纯黑，因此可以使用 `bitwise_and(BGRImg, BGRImg, outputImg, CannyMaskGrayImg)` 提取图片中的边缘，该边缘为彩色的
 
-## 12. 灰度图像、阈值化
+## 灰度图像、阈值化
 
 - **灰度图像**：单通道，取值范围 0~255
 - **阈值化**：根据阈值将矩阵中的数进行处理
@@ -231,7 +231,7 @@ cv::threshold(inputGrayImg, outputImg, threshold(阈值), maxval(最大值), typ
 | THRESH_TOZERO | 低于阈值归零 |
 | THRESH_TOZERO_INV | 高于阈值归零 |
 
-### 12.1 全局阈值
+### 全局阈值
 
 为整幅图像设置单一固定阈值进行分割处理，所有像素使用相同的阈值标准进行二值化判断。
 
@@ -250,7 +250,7 @@ double t = threshold(inputGrayImg, outputImg, 0(必须设置为0), maxval(最大
 // outputImg 为修改过的图像
 ```
 
-### 12.2 自定义（自适应）阈值
+### 自定义（自适应）阈值
 
 为每个像素计算专属阈值，适用于光照不均或对比度变化大的图像。
 
@@ -264,7 +264,7 @@ cv::adaptiveThreshold(inputImg, outputImg, maxValue, adaptiveMethod, thresholdTy
 - `blockSize`：邻域大小，一般取值在 11~31 中的奇数
 - `C`：最后统一相减的值，一般为 2~10
 
-## 13. 连通组件扫描（CCL）
+## 连通组件扫描（CCL）
 
 连通组件扫描（CCL，连通组件标记算法）：一种用于检测和标记图像中连通区域的技术，主要针对二值图。
 
@@ -305,12 +305,12 @@ double cy = centroids.at<double>(i, 1);
 
 - 注意：`stats` 和 `centroid` 的第一个元素为背景的信息
 
-## 14. 边缘与轮廓的区别
+## 边缘与轮廓的区别
 
 - **边缘**：灰度强度发生显著变化的位置，可能是不连续的
 - **轮廓**：物体的完整边界，更强调闭合性和结构性
 
-## 15. 图像轮廓的发现与计算
+## 图像轮廓的发现与计算
 
 ```cpp
 findContours(inputImg(二值图像), contours(输出轮廓), hierarchy(轮廓层级关系), mode(检查轮廓的方式), method(轮廓逼近方式), offset = Point(0,0)(轮廓点的偏移量))
@@ -353,7 +353,7 @@ RotatedRect box = minAreaRect(contour) // 获取 [center, size, angle] -> 生成
 实例化对象.points(坐标数组)
 ```
 
-### 15.1 轮廓匹配
+### 轮廓匹配
 
 用于物体的识别与分类、工业缺陷检测。对细节敏感，对遮挡敏感，对视角敏感。
 
@@ -390,7 +390,7 @@ double dist = matchShapes(hu1, hu2, method, parameter = 0);
 // method 匹配方法：CONTOURS_MATCH_I1 -> 速度慢，精度高
 ```
 
-### 15.2 轮廓的拟合
+### 轮廓的拟合
 
 目的：简化轮廓、提取特征、对象识别。
 

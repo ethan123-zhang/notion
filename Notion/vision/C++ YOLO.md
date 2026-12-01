@@ -22,7 +22,7 @@ tags:
 >
 > 目标：使用 Python 训练，C++ 识别部署
 
-## 0. 工具链总览
+## 工具链总览
 
 | 任务 | C++ 侧对应模块 |
 |---|---|
@@ -32,7 +32,7 @@ tags:
 | 前向推理 | `net.forward()` |
 | 后处理（NMS 去重、画框） | `cv::dnn::NMSBoxes` |
 
-## 1. 前置概念：ONNX 与 dnn
+## 前置概念：ONNX 与 dnn
 
 - **ONNX**：开源的、用于表示机器学习模型的标准格式——不同深度学习框架之间的桥梁
 - **dnn（深度神经网络）**：一个宏大的系统统称；**YOLO** 是 dnn 中专门为目标检测设计的明星级网络架构
@@ -52,7 +52,7 @@ cv::dnn::Net net = cv::dnn::readNetFromONNX(模型路径);
 
 存储顺序：先存 N 个样本，每个样本存 C 个通道，每个通道存 H 行，每行存 W 个像素。
 
-## 2. 图像 → 张量：blobFromImage
+## 图像 → 张量：blobFromImage
 
 BGR 转 blob 的过程：① 缩放尺寸（如转成 640×640）② BGR 转 RGB ③ 归一化（整数转浮点）④ 用三层 for 循环重排成一维连续序列。
 
@@ -94,7 +94,7 @@ float* data = (float*)blob.data;
 int index = n * (C * H * W) + c * (H * W) + h * W + w;
 ```
 
-## 3. 前向推理
+## 前向推理
 
 ```cpp
 net.setInput(blob);              // 把图像张量喂给网络，不做计算
@@ -125,7 +125,7 @@ cv::dnn::NMSBoxes(boxes, confidences, score_threshold, nms_threshold, indices);
 
 > 大脑推理（训练时反向传播）OpenCV 的 dnn 模块不具备，只用于训练模型。
 
-## 4. 姿态检测（YOLOv8n-pose）
+## 姿态检测（YOLOv8n-pose）
 
 姿态检测模型输出的矩阵为 `[8400, 56]`：
 - 0-3：人的矩形坐标
@@ -150,7 +150,7 @@ const vector<pair<int, int>> skeleton = {
 - 将该点置信度权重设为 0（数据传 `[0,0,0]`）
 - 用身体的对称来映射
 
-## 5. onnxRuntime 替代方案
+## onnxRuntime 替代方案
 
 适用于加载机器学习模型；需引入 `#include <onnxruntime_cxx_api.h>`。ORT 不自带好用的 NMS，要 NMS 直接使用 `dnn::NMSBoxes`（注意其时间复杂度为 O(N²)）。
 
@@ -231,7 +231,7 @@ Ort::Session session(env, model_path.c_str(), session_options);
 - 进程是正在运行的程序；线程是网络能调度的最小单位
 - `.c_str()` 将 string 转成 `const char*`
 
-## 6. 输出解析：按任务类型
+## 输出解析：按任务类型
 
 ### 目标识别
 `[1, 6, 8400]`：
@@ -254,7 +254,7 @@ cv::Mat scores(1, 2, CV_32F, row_ptr + 4);
 ### 类别偏移法（防框互相覆盖）
 识别到的两种物体重叠时可能一个覆盖另一个。遍历每框概率，超过阈值就提出；但 NMS 也可能吞框，可给不同物体不同偏移量，让 NMS 认为它们不在同一处——**类别偏移法**。
 
-## 7. 模型内部结构（YOLOv8）
+## 模型内部结构（YOLOv8）
 
 ```
 输入图片 → 主干网络 → 特征融合 → 检测头 → 最终预测框
